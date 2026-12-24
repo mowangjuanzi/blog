@@ -19,7 +19,10 @@ export default defineConfig({
         items: [
           {text: "PHP 基金会祝您节日快乐！", link: "/php-foundation/2024-12-23-happy-holidays-from-the-php-foundation.md"},
           {text: "PHP 基金会支持开源承诺", link: "/php-foundation/open-source-pledge.md"},
-          {text: "PHP 核心综述 #19", link: "/php-foundation/php-core-roundup-19.md"}
+          {text: "PHP 核心综述 #19", link: "/php-foundation/php-core-roundup-19.md"},
+          {text: "加入开源网络安全标准", link: "/php-foundation/open-source-community-cra-compliance-initiative.md"},
+          {text: "2023 年影响力和透明度报告", link: "/php-foundation/transparency-and-impact-report-2023.md"},
+          {text: "PHP 基金会团队更新 2024", link: "/php-foundation/team-update-2024.md"}
         ]
       },
       "/blog": {
@@ -32,6 +35,12 @@ export default defineConfig({
               { text: "Laravel 广播，使用 Reverb", link: "/blog/laravel-broadcasting-reverb.md" },
               { text: "DOMPDF 输出 PDF & 中文乱码", link: "/blog/dompdf-chinese.md" },
               { text: "Ubuntu 安装 PHP", link: "/blog/ubuntu-apt-php.md" },
+            ]
+          },
+          {
+            text: "2024",
+            items: [
+              { text: "Elasticsearch 安装", link: "/blog/elasticsearch-install.md" },
             ]
           },
           {

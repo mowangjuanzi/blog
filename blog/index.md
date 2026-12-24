@@ -6,6 +6,10 @@
 - [DOMPDF 输出 PDF & 中文乱码](/blog/dompdf-chinese)（2025-03-05）
 - [Ubuntu 安装 PHP](/blog/ubuntu-apt-php)（2025-01-21）
 
+## 2024
+
+- [Elasticsearch 安装](/blog/elasticsearch-install)（2024-01-26）
+
 ## 2023
 
 - [PHP 之 Xdebug](/blog/php-xdebug-tutorial)（2023-09-15）
