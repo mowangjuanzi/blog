@@ -9,6 +9,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: "PHP 基金会", link: "/php-foundation/" },
+      { text: "PHP Annotated", link: "/php-annotated/" },
       { text: "博客", link: "/blog/" },
     ],
 
@@ -23,6 +24,16 @@ export default defineConfig({
           {text: "加入开源网络安全标准", link: "/php-foundation/open-source-community-cra-compliance-initiative.md"},
           {text: "2023 年影响力和透明度报告", link: "/php-foundation/transparency-and-impact-report-2023.md"},
           {text: "PHP 基金会团队更新 2024", link: "/php-foundation/team-update-2024.md"}
+        ]
+      },
+      "/php-annotated": {
+        text: "PHP Annotated",
+        link: "/php-annotated/",
+        items: [
+          { text: "2024 年 2 月至 3 月", link: "/php-annotated/2024.02-03.md" },
+          { text: "2024 年 1 月", link: "/php-annotated/2024.01.md" },
+          { text: "2023 年 12 月", link: "/php-annotated/2023.12.md" },
+          { text: "2023 年 11 月", link: "/php-annotated/2023.11.md" }
         ]
       },
       "/blog": {
