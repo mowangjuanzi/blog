@@ -4,17 +4,18 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: "魔王卷子",
   description: "魔王卷子，包含技术博客和相关笔记等",
+  srcExclude: ['README.md'],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
-      { text: "PHP 基金会", link: "/php-foundation" },
-      { text: "博客", link: "/blog" },
+      { text: "PHP 基金会", link: "/php-foundation/" },
+      { text: "博客", link: "/blog/" },
     ],
 
     sidebar: {
       "/php-foundation": {
         text: "PHP 基金会",
-        link: "/php-foundation",
+        link: "/php-foundation/",
         items: [
           {text: "PHP 基金会祝您节日快乐！", link: "/php-foundation/2024-12-23-happy-holidays-from-the-php-foundation.md"},
           {text: "PHP 基金会支持开源承诺", link: "/php-foundation/open-source-pledge.md"},
@@ -23,7 +24,7 @@ export default defineConfig({
       },
       "/blog": {
         text: "博客",
-        link: "/blog",
+        link: "/blog/",
         items: [
           { text: "Laravel 广播，使用 Reverb", link: "/blog/laravel-broadcasting-reverb.md" },
           { text: "DOMPDF 输出 PDF & 中文乱码", link: "/blog/dompdf-chinese.md" },
@@ -42,7 +43,7 @@ export default defineConfig({
     ],
 
     editLink: {
-      pattern: "https://github.com/mowangjuanzi/blog/edit/main/docs/:path"
+      pattern: "https://github.com/mowangjuanzi/blog/edit/main/:path"
     },
 
     lastUpdated: {
