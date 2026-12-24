@@ -26,9 +26,34 @@ export default defineConfig({
         text: "博客",
         link: "/blog/",
         items: [
-          { text: "Laravel 广播，使用 Reverb", link: "/blog/laravel-broadcasting-reverb.md" },
-          { text: "DOMPDF 输出 PDF & 中文乱码", link: "/blog/dompdf-chinese.md" },
-          { text: "Ubuntu 安装 PHP", link: "/blog/ubuntu-apt-php.md" },
+          {
+            text: "2025",
+            items: [
+              { text: "Laravel 广播，使用 Reverb", link: "/blog/laravel-broadcasting-reverb.md" },
+              { text: "DOMPDF 输出 PDF & 中文乱码", link: "/blog/dompdf-chinese.md" },
+              { text: "Ubuntu 安装 PHP", link: "/blog/ubuntu-apt-php.md" },
+            ]
+          },
+          {
+            text: "2023",
+            items: [
+              { text: "PHP 之 Xdebug", link: "/blog/php-xdebug-tutorial.md" },
+            ]
+          },
+          {
+            text: "2022",
+            items: [
+              { text: "PHP 密码函数", link: "/blog/php-password.md" },
+              { text: "Linux 下安装 Node.js", link: "/blog/linux-install-nodejs.md" },
+              { text: "APP webview 加载优化", link: "/blog/app-webview-optimization.md" },
+            ]
+          },
+          {
+            text: "2019",
+            items: [
+              { text: "PHP 之内置 Web 服务器", link: "/blog/php-built-in-web-server.md" },
+            ]
+          }
         ]
       }
     },

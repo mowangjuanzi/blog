@@ -1,3 +1,6 @@
+---
+date: 2025-03-10
+---
 # Laravel 广播，使用 Reverb
 
 ## 前言
@@ -65,12 +68,12 @@ class AuthenticationController extends Controller
 ```php
 use Illuminate\Support\Facades\Broadcast;
 
-Broadcast::channel('resume.{id}', function ($user, $id) {
+Broadcast::channel('demo.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
 ```
 
-> `'resume.{id}'` 是频道名称。
+> `'demo.{id}'` 是频道名称。
 
 ## 后台启动
 
@@ -117,6 +120,7 @@ window.Echo = new Echo({
 
 - `authEndpoint` 设置自定义路由地址，用于替换前文中提出的 `broadcasting/auth`
 - 使用 JWT 认证方式时，这里需要传入 `Authorization`
+- `getToken()` 为示例中获取 Token 的方法，按项目实际情况替换
 
 ## 前台接收广播
 

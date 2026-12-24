@@ -52,8 +52,8 @@ PHP 8.4 是一个重要的版本，带来了重要的新功能、对编译依赖
 
 ### 属性挂钩和不对称可见性
 
-PHP 8.4 最重要的特性之一是，现在可以使用[属性钩子](https://wiki.php.net/rfc/property-hooks)，并为 get 和 set 操作分别声明[可见性](https://wiki.php.net/rfc/asymmetric-visibility-v2)。这两项特性归功于 Ilija Tovilo 和 Larry Garfield 的合作。受基金会资助 💜 的 Ilija 专注于实现；而经常贡献的 Larry 负责规范并撰写了 RFC 文本。
-属性钩子允许声明带有“钩子”的虚拟属性，这些钩子在属性被访问或设置时执行，并且钩子会以当前对象作为上下文被调用，从而运行各自的逻辑。
+PHP 8.4 最重要的特性之一是，现在可以使用[属性挂钩](https://wiki.php.net/rfc/property-hooks)，并为 get 和 set 操作分别声明[可见性](https://wiki.php.net/rfc/asymmetric-visibility-v2)。这两项特性归功于 Ilija Tovilo 和 Larry Garfield 的合作。受基金会资助 💜 的 Ilija 专注于实现；而经常贡献的 Larry 负责规范并撰写了 RFC 文本。
+属性挂钩允许声明带有“挂钩”的虚拟属性，这些挂钩在属性被访问或设置时执行，并且挂钩会以当前对象作为上下文被调用，从而运行各自的逻辑。
 
 ```php
 class User {
@@ -72,11 +72,11 @@ $user->emailAddress = 'test@example.com'; // 允许
 $user->emailAddress = 'not an email address'; // 抛出 ValueError
 ```
 
-属性钩子带来了广泛的可能性，可以减少样板代码、提高可读性，并让 PHP 类及其 API 更直观。
+属性挂钩带来了广泛的可能性，可以减少样板代码、提高可读性，并让 PHP 类及其 API 更直观。
 
-[属性钩子 RFC](https://wiki.php.net/rfc/property-hooks) 也许是我们有史以来最长的 RFC，详细说明了用例和语法，例如短函数、在构造函数提升的类属性中使用钩子、子类如何覆盖或调用父类属性钩子，以及它们如何与 readonly、魔术方法、引用、数组等其他机制配合工作。
+[属性挂钩 RFC](https://wiki.php.net/rfc/property-hooks) 也许是我们有史以来最长的 RFC，详细说明了用例和语法，例如短函数、在构造函数提升的类属性中使用挂钩、子类如何覆盖或调用父类属性挂钩，以及它们如何与 readonly、魔术方法、引用、数组等其他机制配合工作。
 
-我们将在未来的文章中介绍更多关于属性钩子的细节和机制。
+我们将在未来的文章中介绍更多关于属性挂钩的细节和机制。
 
 ### 不对称可见性
 
@@ -129,7 +129,7 @@ echo $result; // 18.1428571428
 
 ### ……还有更多！
 
-PHP 8.4 正在成为一个影响深远的版本，包含我们上面提到的属性钩子和不对称可见性等特性，以及大量弃用项，包括弃用[隐式可空参数声明](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated)。
+PHP 8.4 正在成为一个影响深远的版本，包含我们上面提到的属性挂钩和不对称可见性等特性，以及大量弃用项，包括弃用[隐式可空参数声明](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated)。
 
 此外，PHP 8.4 将在服务器领域一些流行的 Linux 发行版版本（如 Ubuntu 18.04 和 RHEL/CentOS 7）到达 EOL 日期之后发布，因此我们借此机会提高了 Curl（>= 7.61.0）和 OpenSSL（>= 1.1.1）的最低依赖版本要求。PHP 8.4 的 mbstring 扩展也已更新至最新的 Unicode 字符数据库 16 版数据。
 

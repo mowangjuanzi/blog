@@ -1,13 +1,16 @@
+---
+date: 2025-01-21
+---
 # Ubuntu 安装 PHP
 
 本文章用于阿里云等云服务器的配置使用。
 
 ## 安装
 
-安装源
+添加 PHP 仓库（原来的 `ppa:ondrej/php` 已冻结，官方迁移到 packages.sury.org）：
 
 ```bash
-sudo add-apt-repository ppa:ondrej/php
+curl -sSL https://packages.sury.org/php/README.txt | bash
 ```
 
 安装 PHP
