@@ -16,10 +16,11 @@
 php artisan install:broadcasting
 ```
 
-安装 reverb，此命令用于生成 `config/reverb.php` 及其相关 websocket 管理。
+安装 reverb 及其配置（生成 `config/reverb.php` 和相关的环境变量）。
 
 ```bash
 composer require laravel/reverb
+php artisan reverb:install
 ```
 
 ## 配置私有频道（常规频道可跳过该章节）
@@ -44,6 +45,7 @@ Route::match(['GET', "POST"], 'broadcasting', [AuthenticationController::class, 
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
 
 class AuthenticationController extends Controller
@@ -87,6 +89,9 @@ npm install --save-dev laravel-echo pusher-js
 vue 项目引入，在 `src/main.js` 中
 
 ```javascript
+import Echo from "laravel-echo"
+import Pusher from "pusher-js"
+
 // websocket 支持
 window.Pusher = Pusher
 
@@ -111,14 +116,14 @@ window.Echo = new Echo({
 ```
 
 - `authEndpoint` 设置自定义路由地址，用于替换前文中提出的 `broadcasting/auth`
-- `auth` juwt 的方式的话，这里需要传入 `Authorization`
+- 使用 JWT 认证方式时，这里需要传入 `Authorization`
 
 ## 前台接收广播
 
 常规频道
 
 ```javascript
-window.Echo.on(`demo`).listen("demoAction", (data) => {
+window.Echo.channel(`demo`).listen("demoAction", (data) => {
   console.log("listen", data)
 })
 ```
@@ -138,7 +143,7 @@ window.Echo.private(`demo.${userStore.id}`).listen("demoAction", (data) => {
 ```php
 use Illuminate\Support\Facades\Broadcast;
 
-Broadcast::private('demo')->as('demoAction')->with(['id' => 1])->sendNow();
+Broadcast::on('demo')->as('demoAction')->with(['id' => 1])->sendNow();
 ```
 
 

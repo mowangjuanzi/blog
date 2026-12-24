@@ -16,7 +16,7 @@ lastUpdated: 2024-12-23
 
 我们要特别感谢我们的主要赞助商，是他们使我们的工作得以实现：
 
-### 铂金
+### 白金
 
 [**Sovereign Tech Agency**](https://www.sovereign.tech/)
 
@@ -28,9 +28,9 @@ lastUpdated: 2024-12-23
 
 [**Laravel**](https://laravel.com/)
 
-[**GoDaddy**](https://www.godaddy.com/) **\[new! ✨\]**
+[**GoDaddy**](https://www.godaddy.com/) **\[新增！✨\]**
 
-### 银
+### 白银
 
 [**Private Packagist**](https://packagist.com/)
 
@@ -46,7 +46,7 @@ lastUpdated: 2024-12-23
 
 [**Sentry**](https://sentry.io/welcome/)
 
-[**Manychat**](https://manychat.com/) **\[new! ✨\]**
+[**Manychat**](https://manychat.com/) **\[新增！✨\]**
 
 [**Mercari Inc.**](https://www.mercari.com/)
 

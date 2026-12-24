@@ -33,6 +33,7 @@ sudo systemctl enable php8.4-fpm
 
 # 取消开机启动
 sudo systemctl disable php8.4-fpm
+```
 
 ## 自行编译扩展
 
@@ -72,7 +73,7 @@ sudo chmod +x /usr/local/bin/composer
 
 编辑 `/etc/php/8.4/fpm/pool.d/www.conf`
 
-里面主要是修改三个配置：
+里面主要是修改两个配置：
 
 ```ini
 user = www-data

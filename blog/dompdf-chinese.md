@@ -25,17 +25,17 @@ Route::get("/demo", function () {
 
 ## 避坑
 
-- 不支持 flex 排版，及其相关 css。只能使用之前的 float 浮动布局。
+- 不支持 flex 排版及相关 CSS，只能使用之前的 float 浮动布局。
 
-## 中文乱码
+## 解决中文乱码
 
-- 下载你要用字体，放到 Laravel 根目录
+- 下载要用的字体，放到 Laravel 根目录
 
 仅能使用 ttf 或 otf 的字体后缀名。比如我用的就是：SourceHanSansSC-VF.ttf。
 
 - 下载 [load_fonts.php](https://github.com/Link1515/dompdf-load-multiple-fonts/blob/master/load_fonts.php)，放到 Laravel 根目录
 - 创建目录 `storage/fonts`。
-- 进入 `load_fonts.php` 编辑文件。
+- 编辑 `load_fonts.php`：
 
     ```php
     // 2. [Optional] Set the path to your font directory
@@ -44,11 +44,17 @@ Route::get("/demo", function () {
     //    variable appropriately.
     $fontDir = "storage/fonts"; // 这里改为设置的字体路径，我设置的就是 storage/fonts
 
+    // 3. 配置字体，键名是 CSS 中使用的字体名
+    $fonts = [
+        "source_han_san" => [
+            "normal" => "SourceHanSansSC-VF.ttf",
+        ],
+    ];
     ```
 - 执行命令：
 
 ```bash
-php load_font.php "source_han_san" SourceHanSansSC-VF.ttf
+php load_fonts.php
 ```
 
 会在 `storage/fonts` 生成对应的文件。
@@ -57,7 +63,7 @@ php load_font.php "source_han_san" SourceHanSansSC-VF.ttf
 
     需要移除前缀 `storage\/fonts\/`
 
-## 运行
+## 使用模板
 
 编辑模板文件 `demo.blade.php`
 
@@ -73,7 +79,7 @@ php load_font.php "source_han_san" SourceHanSansSC-VF.ttf
 
     <style>
         body {
-            font-family: "source han san", serif;
+            font-family: "source_han_san", serif;
         }
     </style>
 </head>
@@ -89,7 +95,7 @@ enjoy!
 
 ## 清理
 
-确认正常显示后，就可以删除根目录下的 `load_font.php` 和 `SourceHanSansSC-VF.ttf` 即可。
+确认正常显示后，删除根目录下的 `load_fonts.php` 和 `SourceHanSansSC-VF.ttf` 即可。
 
 ## 参考
 

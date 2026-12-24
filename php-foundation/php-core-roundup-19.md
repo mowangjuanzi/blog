@@ -7,7 +7,7 @@ commit-id: 40749f047e504786023457871deef9f2fa0d2ec8
 
 欢迎回到 PHP 核心综述系列，我们介绍 PHP 中的新内容和变化，并提供最近的变更提案及其周围讨论的更新。
 
-我们上次更新已经是将近一年前了，那是因为我们觉得 PHP 核心综述相关文章已经过时，并且我们以前的格式重复并且有很多变化，导致帖子过长。
+我们上次更新已经是将近一年前了，那是因为我们觉得 PHP 核心综述相关文章已经过时，并且我们以前的格式重复且罗列了很多变化，导致帖子过长。
 
 ## 新版 PHP 核心综述系列
 
@@ -21,8 +21,7 @@ commit-id: 40749f047e504786023457871deef9f2fa0d2ec8
 
 四月份时，我们投票并接受了一份 [RFC](https://wiki.php.net/rfc/release_cycle_update)，以更新我们的发布周期政策。
 
-PHP 核心团队提供了两年的积极支持，随后只提供了一年的安全修复。我们现在有了新的发布周期，自 PHP 8.1（2021 年 11 月发布）起，所有
-PHP 版本现在都获得**两年的安全修复，而不是一年**.。两年的积极支持期保持不变。
+PHP 核心团队提供了两年的积极支持，随后只提供了一年的安全修复。我们现在有了新的发布周期，自 PHP 8.1（2021 年 11 月发布）起，所有 PHP 版本现在都获得**两年的安全修复，而不是一年**。两年的积极支持期保持不变。
 
 此外，我们已将积极支持和终止支持日期更改为与公历年的 12 月 31 日。这使得支持和终止支持日期更加可预测。
 
@@ -41,12 +40,11 @@ PHP 版本现在都获得**两年的安全修复，而不是一年**.。两年�
 
 几天前，PHP 8.4 功能冻结。PHP 8.4 预计将于今年 11 月 21 日发布。
 
-PHP 8.4 的第一个 RC 版本已经发布 - 它们尚未生产，但可以通过从[源代码](https://github.com/php/php-src/tags)、使用 [Windows
-二进制文件](https://windows.php.net/qa/)或在 [Docker 容器](https://hub.docker.com/_/php/tags?name=8.4-)中试用和测试 PHP 应用程序。
+PHP 8.4 的第一个 RC 版本已经发布——它们尚未达到生产可用状态，但你可以通过从[源代码](https://github.com/php/php-src/tags)、使用 [Windows 二进制文件](https://windows.php.net/qa/) 或在 [Docker 容器](https://hub.docker.com/_/php/tags?name=8.4-)中试用和测试 PHP 应用程序。
 
 ### PHP 8.4 的亮点
 
-PHP 8.4 是一个重要的版本，带来了重要的新功能、对编译依赖项和底层库的若干更新，以及相当多的弃用，以废弃了旧版 PHP 中一些遗留的和不良的行为和特性。
+PHP 8.4 是一个重要的版本，带来了重要的新功能、对编译依赖项和底层库的若干更新，以及相当多的弃用，废弃了旧版 PHP 中一些遗留的、不良的行为和特性。
 
 使用各种方法，每个 PHP 版本都带来了许多性能改进和安全加强。在 PHP 8.4 中，我们继续朝着这个方向发展，进行了几项内部的小幅改进，以及 JIT 和 PHP 扩展（如 mbstring、BCMath、XML 扩展、PCRE 等）的显著改进。
 
@@ -54,8 +52,8 @@ PHP 8.4 是一个重要的版本，带来了重要的新功能、对编译依赖
 
 ### 属性挂钩和不对称可见性
 
-One of the most important features in PHP 8.4 is that you can now use [property hooks](https://wiki.php.net/rfc/property-hooks) and declare property [visibility separately](https://wiki.php.net/rfc/asymmetric-visibility-v2) for get and set operations. Both of these features are thanks to the collaborative efforts of Ilija Tovilo and Larry Garfield. Ilija, funded by the foundation 💜, focused on the implementation. Meanwhile, Larry, a frequent contributor, worked on the specification and authored the RFC text.
-Property hooks allow declaring virtual properties with "hooks" that get executed when the properties are accessed or set, and the hooks get called with the object in context, to run their own logic.
+PHP 8.4 最重要的特性之一是，现在可以使用[属性钩子](https://wiki.php.net/rfc/property-hooks)，并为 get 和 set 操作分别声明[可见性](https://wiki.php.net/rfc/asymmetric-visibility-v2)。这两项特性归功于 Ilija Tovilo 和 Larry Garfield 的合作。受基金会资助 💜 的 Ilija 专注于实现；而经常贡献的 Larry 负责规范并撰写了 RFC 文本。
+属性钩子允许声明带有“钩子”的虚拟属性，这些钩子在属性被访问或设置时执行，并且钩子会以当前对象作为上下文被调用，从而运行各自的逻辑。
 
 ```php
 class User {
@@ -70,45 +68,45 @@ class User {
 }
 
 $user = new User();
-$user->emailAddress = 'test@example.com'; // Allowed
-$user->emailAddress = 'not an email address'; // Throws ValueError
+$user->emailAddress = 'test@example.com'; // 允许
+$user->emailAddress = 'not an email address'; // 抛出 ValueError
 ```
 
-Property hooks open up a vast possibilities to leading to less boilerplate code, improve readability, and make PHP classes and their APIs more intuitive.
+属性钩子带来了广泛的可能性，可以减少样板代码、提高可读性，并让 PHP 类及其 API 更直观。
 
-The [Property Hooks RFC](https://wiki.php.net/rfc/property-hooks) is perhaps our longest RFC ever, detailing use cases and syntax such as short functions, using them in constructor-promoted class properties, how a subclass can override or call parent property hooks, how they work with other mechanics such as readonly, magic methods, references, arrays, etc.
+[属性钩子 RFC](https://wiki.php.net/rfc/property-hooks) 也许是我们有史以来最长的 RFC，详细说明了用例和语法，例如短函数、在构造函数提升的类属性中使用钩子、子类如何覆盖或调用父类属性钩子，以及它们如何与 readonly、魔术方法、引用、数组等其他机制配合工作。
 
-We will be covering more about details and mechaniscs of Property Hooks soon in future posts.
+我们将在未来的文章中介绍更多关于属性钩子的细节和机制。
 
 ### 不对称可见性
 
-Another useful feature added in PHP 8.4 is the ability to set different visibility scopes for get and set operations. This comes in situations where exposing a class property to be _read_ is desired, but not to _write_.
+PHP 8.4 中另一个有用的特性是能够为 get 和 set 操作设置不同的可见性范围。这适用于希望类属性可以被_读取_、但不可被_写入_的场景。
 
 ```php
 class User {
     public private(set) int $userId;
 
     public function __construct() {
-        $this->userId = 42; // e.g. set from a database value
+        $this->userId = 42; // 例如从数据库值设置
     }
 }
 
 $user = new User();
 echo $user->userId; // 42
 
-$user->userId = 16; // Not allowed
-// Error: Cannot modify private(set) property User::$userId from global scope
+$user->userId = 16; // 不允许
+// 错误：无法从全局作用域修改 private(set) 属性 User::$userId
 ```
 
 ### 改进的 HTML5 解析器
 
-The DOM Extension in PHP 8.4 received a massive feature-update as well. Previously, the DOM extension only offered libxml2 to parse HTML, which has not kept up with HTML5. The DOM extension now offers new `Dom\HTMLDocument` and `Dom\XMLDocument` classes with the former supporting HTML5-compliant parsing support.
+PHP 8.4 的 DOM 扩展也获得了大规模功能更新。此前，DOM 扩展仅提供 libxml2 来解析 HTML，而它已经跟不上 HTML5。DOM 扩展现在提供了新的 `Dom\HTMLDocument` 和 `Dom\XMLDocument` 类，其中前者支持符合 HTML5 的解析。
 
-There are lots of new improvements in this space, including not only the [HTML5 parsing support](https://wiki.php.net/rfc/domdocument_html5_parser), but also [DOM spec compliance](https://wiki.php.net/rfc/opt_in_dom_spec_compliance) and several small [additions](https://wiki.php.net/rfc/dom_additions_84) including adding support for CSS selectors.
+这一领域有许多新改进，不仅包括 [HTML5 解析支持](https://wiki.php.net/rfc/domdocument_html5_parser)，还包括 [DOM 规范合规性](https://wiki.php.net/rfc/opt_in_dom_spec_compliance) 和若干小型[补充](https://wiki.php.net/rfc/dom_additions_84)（包括支持 CSS 选择器）。
 
-### BCMath extension getting `Number` class and new functions
+### BCMath 扩展获得 `Number` 类和新函数
 
-The BCMath extension in PHP 8.4 now has classes with support for operator overloading support!
+PHP 8.4 中的 BCMath 扩展现在提供了支持运算符重载的类！
 
 ```php
 use BcMath\Number;
@@ -121,46 +119,46 @@ $result = ($num1 / $num2) + $num1 - $num2;
 echo $result; // 18.1428571428
 ```
 
-Now, instead of using BCMath functions such as `bcadd`, `bcsub`, `bcdiv`, etc, you can now simply use standard operators (`+`, `-`, `/`, etc.).
+现在，无需再使用 `bcadd`、`bcsub`、`bcdiv` 等 BCMath 函数，你可以直接使用标准运算符（`+`、`-`、`/` 等）。
 
-The new `BcMath\Number` class supports operator overloading, which cannot be done by userland PHP classes yet, but the BCMath extension implements it, so you can use them as if they were regular numbers.
+新的 `BcMath\Number` 类支持运算符重载，这目前无法由用户态的 PHP 类实现，但 BCMath 扩展实现了它，因此你可以像使用普通数字一样使用它们。
 
-The `BcMath\Number` class implements `Stringable` interface, so the objects can be used where a string is expected (like how the example above uses it with an `echo` call). Further, the class implements all `bc*` functions. For example, it's also possible to call `$num->add($num2)` or `$num->add('5')` and it returns a new `BcMath\Number` object without modifying the original object, which makes them immutable.
+`BcMath\Number` 类实现了 `Stringable` 接口，因此这些对象可以在需要字符串的地方使用（例如上面示例中配合 `echo` 使用）。此外，该类实现了所有 `bc*` 函数。例如，也可以调用 `$num->add($num2)` 或 `$num->add('5')`，它会返回一个新的 `BcMath\Number` 对象而不修改原对象，因此这些对象是不可变的。
 
-This comes from Saki Takamachi 💜, one of our new PHP Foundation members. She also made several new improvements including adding new `bcfloor`, `bcceil`, `bcround`, and `bcdivmod` functions.
+这来自 Saki Takamachi 💜，她是我们的新 PHP 基金会成员之一。她还做了若干新改进，包括添加新的 `bcfloor`、`bcceil`、`bcround` 和 `bcdivmod` 函数。
 
-### ... 还有更多！
+### ……还有更多！
 
-PHP 8.4 is shaping up to be an impactful version, with features such as property hooks and asymmetric visibility we mentioned above, and a healthy amount of deprecations including deprecating [implicitly nullable parameter declarations](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated).
+PHP 8.4 正在成为一个影响深远的版本，包含我们上面提到的属性钩子和不对称可见性等特性，以及大量弃用项，包括弃用[隐式可空参数声明](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated)。
 
-Further, PHP 8.4 will be released after some popular Linux distro versions in server space reach their EOL date (such as Ubuntu 18.04 and RHEL/CentOS 7), so we took this opportunity to bump the minimum required dependency versions for Curl (>= 7.61.0), OpenSSL (>= 1.1.1). The PHP 8.4 mbstring extension is also updated to with the latest Unicode Character Database version 16 data.
+此外，PHP 8.4 将在服务器领域一些流行的 Linux 发行版版本（如 Ubuntu 18.04 和 RHEL/CentOS 7）到达 EOL 日期之后发布，因此我们借此机会提高了 Curl（>= 7.61.0）和 OpenSSL（>= 1.1.1）的最低依赖版本要求。PHP 8.4 的 mbstring 扩展也已更新至最新的 Unicode 字符数据库 16 版数据。
 
-See the lengthy [`UPGRADING`](https://github.com/php/php-src/blob/PHP-8.4/UPGRADING) file for a complete list of changes, but we will also be covering the important ones in the upcoming PHP Core Roundup posts.
+请查看冗长的 [`UPGRADING`](https://github.com/php/php-src/blob/PHP-8.4/UPGRADING) 文件以获取完整的变更列表，我们也会在即将发布的 PHP 核心综述文章中介绍重要变更。
 
 ## 正在创作什么
 
-On September 30th, PHP 8.4 reached its feature-freeze, which means PHP 8.4 syntax and features are now fixed; PHP 8.4 will get ironed out and the first GA release is scheduled for November 21st.
+9 月 30 日，PHP 8.4 达到功能冻结，这意味着 PHP 8.4 的语法和特性现在已固定；PHP 8.4 将被进一步完善，首个正式版（GA）预计于 11 月 21 日发布。
 
 ### PIE：PHP 扩展安装程序
 
-PIE is a new initiative to be an eventual replacement for PECL. It's still under development, but it will be able to download, build, and install PIE-compatible extensions.
+PIE 是一项新计划，最终将取代 PECL。它仍在开发中，但将能够下载、构建和安装与 PIE 兼容的扩展。
 
 ### 实时基准测试
 
-Máté Kocsis 💜 [was](https://externals.io/message/116323) working on a real-time fully-automated and reproducible [benchmark](https://github.com/kocsismate/php-version-benchmarks?tab=readme-ov-file#introduction) for PHP. It is now active (with daily results available [here](https://github.com/php/real-time-benchmark-data)).
+Máté Kocsis 💜 [一直在](https://externals.io/message/116323)为 PHP 打造一个实时、全自动且可复现的[基准测试](https://github.com/kocsismate/php-version-benchmarks?tab=readme-ov-file#introduction)。它现在已投入运行（每日结果可在[这里](https://github.com/php/real-time-benchmark-data)查看）。
 
-Using these test suits, we now have reliable data on the performance improvements or degradation in each PHP version.
+借助这些测试套件，我们现在拥有了关于每个 PHP 版本性能提升或下降的可靠数据。
 
 ---
 
 ## 支持 PHP 基金会
 
-At The PHP Foundation, we support, promote, and advance the PHP language. We financially support ten PHP core developers to contribute to the PHP project. You can help support PHP Foundation on [OpenCollective](https://opencollective.com/phpfoundation) or via [GitHub Sponsors](https://github.com/sponsors/ThePHPF).
+在 PHP 基金会，我们支持、推广并推进 PHP 语言的发展。我们为十位 PHP 核心开发者提供资金支持，以让他们为 PHP 项目做出贡献。你可以通过 [OpenCollective](https://opencollective.com/phpfoundation) 或 [GitHub Sponsors](https://github.com/sponsors/ThePHPF) 帮助支持 PHP 基金会。
 
-A big thanks to all our sponsors — PHP Foundation is all of us!
+非常感谢所有赞助商——PHP 基金会是我们大家的！
 
-Follow us on Twitter/X [@ThePHPF](https://twitter.com/thephpf) or  [Mastodon](https://phpc.social/@thephpf) to get the latest updates from the Foundation.
+在 Twitter/X [@ThePHPF](https://twitter.com/thephpf) 或 [Mastodon](https://phpc.social/@thephpf) 上关注我们，获取基金会的最新动态。
 
 💜️ 🐘
 
-> PHP Roundup is prepared by Ayesh Karunaratne from **[PHP.Watch](https://php.watch)**, a source for PHP News, Articles, Upcoming Changes, and more.
+> PHP 综述由 **[PHP.Watch](https://php.watch)** 的 Ayesh Karunaratne 编写，PHP.Watch 是 PHP 新闻、文章、即将到来的变更等内容的来源。

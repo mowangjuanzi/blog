@@ -22,7 +22,6 @@ outline: deep
 <script setup>
 import { 
   VPTeamPage,
-  VPTeamPageTitle,
   VPTeamMembers,
   VPTeamPageSection
  } from 'vitepress/theme'

@@ -19,29 +19,29 @@ PHP 基金会自豪地宣布，我们支持由 Sentry 及其合作伙伴发起�
 
 ## PHP 基金会的作用
 
-As the main funder and steward of the PHP language, we’ve seen firsthand how a lack of funding impacts crucial projects. For example:
+作为 PHP 语言的主要资助者和引导者，我们亲眼目睹了资金缺乏如何影响关键项目。例如：
 
-* **Core language development:** Keeping PHP up to date and improving it takes a lot of time and expertise.
-* **Security support:** Without enough funding, PHP can’t address vulnerabilities quickly.
-* **Extension maintenance:** Many essential PHP extensions are struggling to find people to maintain them.
-* **Documentation efforts:** Keeping PHP’s extensive documentation current is always a big challenge.
+* **核心语言开发：** 让 PHP 保持最新并不断改进需要大量的时间和专业知识。
+* **安全支持：** 如果没有足够的资金，PHP 无法快速应对漏洞。
+* **扩展维护：** 许多重要的 PHP 扩展正难以找到维护者。
+* **文档工作：** 让 PHP 庞大的文档保持最新始终是一项巨大的挑战。
 
-# 如何加入承诺
+## 如何加入承诺
 
-The Open Source Pledge offers a structured approach to supporting OSS with the following requirements:
+开源承诺通过以下要求，为支持开源软件提供了一种结构化的方式：
 
-* Minimum contribution: $2,000 per year, per developer on staff.
-* Transparency: Companies should publish annual reports detailing their payments.
-* Direct impact: Funds go directly to maintainers, supporting their crucial work.
+* 最低捐助：每位在职开发者每年 2,000 美元。
+* 透明公开：公司应发布年度报告，详细说明其付款情况。
+* 直接产生影响：资金直接流向维护者，支持他们的重要工作。
 
-Thanks to supporting the PHP Foundation, our major sponsors [Private Packagist](https://packagist.com/) and [Tideways](https://tideways.com/) are already part of the [Open Source Pledge](https://opensourcepledge.com/).
+感谢对 PHP 基金会的支持，我们的主要赞助商 [Private Packagist](https://packagist.com/) 和 [Tideways](https://tideways.com/) 已经加入了[开源承诺](https://opensourcepledge.com/)。
 
-# \[需要行动\] 加入承诺！
+## \[需要行动\] 加入承诺！
 
-We urge PHP-based companies, developers, and organizations to join the Open Source Pledge and **[sponsor The PHP Foundation](https://thephp.foundation/sponsor/)**. 
+我们敦促基于 PHP 的公司、开发者和组织加入开源承诺，并**[赞助 PHP 基金会](https://thephp.foundation/sponsor/)**。
 
-To learn more about the Open Source Pledge and how you can participate, visit&nbsp;[https://opensourcepledge.com/](https://opensourcepledge.com/).
+如需了解有关开源承诺以及如何参与的更多信息，请访问 [https://opensourcepledge.com/](https://opensourcepledge.com/)。
 
-Help us spread the word by sharing this post.
+请分享这篇文章，帮助我们传播这一信息。
 
 💜️ 🐘
