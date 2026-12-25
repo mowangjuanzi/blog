@@ -33,7 +33,8 @@ export default defineConfig({
           { text: "2024 年 2 月至 3 月", link: "/php-annotated/2024.02-03.md" },
           { text: "2024 年 1 月", link: "/php-annotated/2024.01.md" },
           { text: "2023 年 12 月", link: "/php-annotated/2023.12.md" },
-          { text: "2023 年 11 月", link: "/php-annotated/2023.11.md" }
+          { text: "2023 年 11 月", link: "/php-annotated/2023.11.md" },
+          { text: "2022 年 1 月", link: "/php-annotated/2022.01.md" }
         ]
       },
       "/blog": {
@@ -66,15 +67,25 @@ export default defineConfig({
               { text: "PHP 密码函数", link: "/blog/php-password.md" },
               { text: "Linux 下安装 MySQL", link: "/blog/linux-install-mysql.md" },
               { text: "Linux 下安装 Node.js", link: "/blog/linux-install-nodejs.md" },
+              { text: "Ubuntu 运行 AppImage 提示缺少 libfuse2", link: "/blog/ubuntu-appimage-fuse.md" },
               { text: "APP webview 加载优化", link: "/blog/app-webview-optimization.md" },
+              { text: "Ubuntu 常用软件推荐", link: "/blog/software-using.md" },
               { text: "Redis 安装及其基础操作", link: "/blog/redis-start.md" },
               { text: "网络基础", link: "/blog/network-basis.md" },
+              { text: "二进制", link: "/blog/cs-binary.md" },
+              { text: "Ubuntu 安装后常用配置", link: "/blog/ubuntu-post-installation.md" },
+              { text: "MySQL 重置密码", link: "/blog/mysql-reset-password.md" },
+              { text: "Sentry 磁盘占用清理", link: "/blog/sentry-cleanup-data.md" },
             ]
           },
           {
             text: "2021",
             items: [
+              { text: "Git 基础用法", link: "/blog/git-basic-usage.md" },
+              { text: "Ubuntu 安装 Nginx", link: "/blog/ubuntu-install-nginx.md" },
+              { text: "Ubuntu 安装 Docker", link: "/blog/ubuntu-install-docker.md" },
               { text: "Ubuntu 支持 OneDrive", link: "/blog/linux-install-onedrive.md" },
+              { text: "Ubuntu 安装 Kibana", link: "/blog/ubuntu-install-kibana.md" },
             ]
           },
           {
@@ -86,6 +97,10 @@ export default defineConfig({
           {
             text: "2019",
             items: [
+              { text: "依托 Illuminate 组件实现数据库迁移（后续）", link: "/blog/migrate-packagist.md" },
+              { text: "依托 Illuminate 组件实现数据库迁移", link: "/blog/use-migration-with-illuminate.md" },
+              { text: "并行请求测试", link: "/blog/parallel-request-testing.md" },
+              { text: "Lumen 实现 SQL 监听", link: "/blog/lumen-listen-sql-logger.md" },
               { text: "PHP 之内置 Web 服务器", link: "/blog/php-built-in-web-server.md" },
               { text: "Nginx 自定义日志记录请求时间", link: "/blog/nginx-statistics-request-time.md" },
             ]

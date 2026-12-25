@@ -19,13 +19,23 @@
 - [PHP 密码函数](/blog/php-password)（2022-12-04）
 - [Linux 下安装 MySQL](/blog/linux-install-mysql)（2022-10-21）
 - [Linux 下安装 Node.js](/blog/linux-install-nodejs)（2022-08-20）
+- [Ubuntu 运行 AppImage 提示缺少 libfuse2](/blog/ubuntu-appimage-fuse)（2022-07-14）
 - [APP webview 加载优化](/blog/app-webview-optimization)（2022-07-03）
+- [Ubuntu 常用软件推荐](/blog/software-using)（2022-05-02）
 - [Redis 安装及其基础操作](/blog/redis-start)（2022-04-12）
 - [网络基础](/blog/network-basis)（2022-04-08）
+- [二进制](/blog/cs-binary)（2022-04-04）
+- [Ubuntu 安装后常用配置](/blog/ubuntu-post-installation)（2022-03-13）
+- [MySQL 重置密码](/blog/mysql-reset-password)（2022-02-15）
+- [Sentry 磁盘占用清理](/blog/sentry-cleanup-data)（2022-01-20）
 
 ## 2021
 
+- [Git 基础用法](/blog/git-basic-usage)（2021-11-21）
+- [Ubuntu 安装 Nginx](/blog/ubuntu-install-nginx)（2021-11-06）
+- [Ubuntu 安装 Docker](/blog/ubuntu-install-docker)（2021-10-30）
 - [Ubuntu 支持 OneDrive](/blog/linux-install-onedrive)（2021-10-20）
+- [Ubuntu 安装 Kibana](/blog/ubuntu-install-kibana)（2021-09-17）
 
 ## 2020
 
@@ -33,6 +43,10 @@
 
 ## 2019
 
+- [依托 Illuminate 组件实现数据库迁移（后续）](/blog/migrate-packagist)（2019-11-24）
+- [依托 Illuminate 组件实现数据库迁移](/blog/use-migration-with-illuminate)（2019-11-07）
+- [并行请求测试](/blog/parallel-request-testing)（2019-10-29）
+- [Lumen 实现 SQL 监听](/blog/lumen-listen-sql-logger)（2019-07-12）
 - [PHP 之内置 Web 服务器](/blog/php-built-in-web-server)（2019-05-18）
 - [Nginx 自定义日志记录请求时间](/blog/nginx-statistics-request-time)（2019-02-17）
 
